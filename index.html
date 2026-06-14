@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formal Verification Learning Roadmap</title>
+  <style>
+    :root {
+      --ink:#18211b; --muted:#68736b; --paper:#f4f1e9; --card:#fffdf8;
+      --green:#1f6b4f; --green-soft:#dcece4; --orange:#d76b32; --orange-soft:#fae5d7;
+      --blue:#315e85; --blue-soft:#e1edf5; --line:#dedbd1; --shadow:0 18px 50px rgba(38,49,41,.08);
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input{font:inherit}.shell{max-width:1180px;margin:auto;padding:28px 20px 60px}
+    .hero{position:relative;overflow:hidden;background:var(--ink);color:white;border-radius:28px;padding:34px;box-shadow:var(--shadow)}
+    .hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-80px;top:-110px;background:var(--orange);opacity:.75}
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b8d7c8}
+    h1{font-size:clamp(28px,5vw,52px);line-height:1.02;letter-spacing:-.045em;margin:12px 0;max-width:780px}
+    .hero p{color:#c9d2cc;max-width:690px;line-height:1.6;margin:0}.hero-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:end;position:relative;z-index:1}
+    .score{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px}
+    .score strong{font-size:42px}.progress{height:8px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden;margin-top:12px}.progress>span{display:block;height:100%;background:#83d2aa;width:0;transition:.3s}
+    nav{display:flex;gap:8px;position:sticky;top:10px;z-index:5;margin:18px 0;background:rgba(244,241,233,.9);backdrop-filter:blur(10px);padding:8px;border:1px solid var(--line);border-radius:16px;overflow:auto}
+    nav button{border:0;background:transparent;padding:10px 15px;border-radius:11px;color:var(--muted);font-weight:700;white-space:nowrap;cursor:pointer}
+    nav button.active{background:var(--ink);color:white}.view{display:none}.view.active{display:block}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px rgba(38,49,41,.035)}
+    .span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+    h2{font-size:26px;letter-spacing:-.03em;margin:6px 0 20px}h3{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.55}.small{font-size:13px}
+    .label{display:inline-flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--green)}
+    .next{background:var(--green);color:white;border-color:var(--green)}.next .muted{color:#d4e6dd}.next .label{color:#aee4c7}
+    .action{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}.action:last-child{border:0}
+    input[type=checkbox]{appearance:none;width:20px;height:20px;border:2px solid #aeb7b0;border-radius:6px;flex:0 0 auto;cursor:pointer;margin-top:1px}
+    input[type=checkbox]:checked{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 4px white}.done{text-decoration:line-through;color:#89928b}
+    .metric{font-size:32px;font-weight:800;letter-spacing:-.04em}.pill{display:inline-block;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800}
+    .must{background:var(--green-soft);color:var(--green)}.important{background:var(--blue-soft);color:var(--blue)}.later{background:var(--orange-soft);color:#98471d}
+    .phase{margin-bottom:16px}.phase-head{display:flex;align-items:center;gap:14px;cursor:pointer;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit}.phase-num{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--ink);color:white;font-weight:800}
+    .phase-head div:nth-child(2){flex:1}.phase-content{display:none;padding:18px 0 0 56px}.phase.open .phase-content{display:block}
+    .week{display:grid;grid-template-columns:110px 1fr auto;gap:14px;padding:15px 0;border-top:1px solid var(--line);align-items:start}.week-title{font-weight:800}
+    .topic-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.topic-controls input{flex:1;min-width:220px;border:1px solid var(--line);background:white;border-radius:12px;padding:11px 13px}
+    .filter{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 12px;cursor:pointer}.filter.active{background:var(--ink);color:white}
+    .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.topic{cursor:pointer;transition:.2s}.topic:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.topic.hidden{display:none}
+    .topic-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:18px}.topic h3{font-size:18px}.hours{font-size:12px;color:var(--muted);white-space:nowrap}
+    .topic-details{display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.topic.open .topic-details{display:block}
+    .project{border-left:5px solid var(--green)}.project:nth-child(2){border-color:var(--blue)}.project:nth-child(3){border-color:var(--orange)}
+    .deliverables{padding-left:18px;color:var(--muted);line-height:1.7}.reset{border:0;background:none;color:#b85b31;text-decoration:underline;cursor:pointer;padding:0}
+    .callout{border:1px solid #ecc4ad;background:#fff5ee;color:#75432b;border-radius:16px;padding:16px;line-height:1.55}
+    .resource-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.resource{font-size:12px;color:var(--blue);background:var(--blue-soft);padding:6px 9px;border-radius:8px;text-decoration:none}.resource:hover{text-decoration:underline}
+    .beginner{background:var(--green-soft);color:var(--green)}.intermediate{background:var(--blue-soft);color:var(--blue)}.advanced{background:var(--orange-soft);color:#98471d}.expert{background:#eee5f6;color:#68428a}
+    .phase-total{display:block;font-size:12px;color:var(--muted);font-weight:700}.phase-title,.question-title{display:block;font-size:17px;font-weight:700;margin-bottom:8px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.tool-button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 12px;border-radius:10px;font-weight:700;cursor:pointer}.tool-button:hover{background:#f3f1ea}.hidden-input{display:none}
+    .question{margin-bottom:12px}.question button{width:100%;border:0;background:none;text-align:left;padding:0;cursor:pointer;color:var(--ink)}.question-body{display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.question.open .question-body{display:block}.question-body p{margin:7px 0}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project-details{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.project-details h4{margin:12px 0 5px}.project-details ul{margin:5px 0;padding-left:19px;color:var(--muted);line-height:1.55}
+    .search-result{margin-top:14px}.search-section{margin-top:18px}.search-section h3{display:flex;justify-content:space-between}.empty{color:var(--muted);padding:20px;text-align:center}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.span-4,.span-5,.span-7,.span-8{grid-column:span 12}.topics{grid-template-columns:1fr 1fr}}
+    @media(max-width:850px){.project-grid{grid-template-columns:1fr}}@media(max-width:560px){.shell{padding:14px 12px 40px}.hero{padding:24px;border-radius:20px}.topics{grid-template-columns:1fr}.week{grid-template-columns:1fr}.phase-content{padding-left:0}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Formal verification learning system</div>
+        <h1>Learn by proving, not by collecting topics.</h1>
+        <p>A focused 16-week roadmap for building strong RTL, SVA, formal reasoning, and interview-ready projects. Check off work as you finish it; your progress stays in this browser.</p>
+      </div>
+      <div class="score">
+        <div class="small">Roadmap progress</div>
+        <strong id="score">0%</strong>
+        <div class="progress"><span id="bar"></span></div>
+        <div class="small" id="scoreText" style="margin-top:9px;color:#c9d2cc">Start with the first task below.</div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <button class="active" data-view="today">Today</button>
+    <button data-view="roadmap">16-week roadmap</button>
+    <button data-view="topics">Topic library</button>
+    <button data-view="projects">Projects</button>
+    <button data-view="interview">Interview Prep</button>
+  </nav>
+
+  <section id="today" class="view active">
+    <div class="grid">
+      <article class="card span-7 next">
+        <div class="label">Your next move</div>
+        <h2 id="nextTitle">Week 1: Boolean logic and combinational circuits</h2>
+        <p class="muted" id="nextDesc">Learn Boolean algebra, gates, muxes, encoders, and adders. Finish by implementing and testing a 4-bit ALU.</p>
+        <div id="nextActions"></div>
+      </article>
+      <article class="card span-5">
+        <div class="label">How to use this roadmap</div>
+        <h2>One loop, every week.</h2>
+        <div class="action"><b>1.</b><span><b>Learn</b><br><span class="muted small">Understand the concept and take compact notes.</span></span></div>
+        <div class="action"><b>2.</b><span><b>Build</b><br><span class="muted small">Write RTL or properties without copying.</span></span></div>
+        <div class="action"><b>3.</b><span><b>Prove and explain</b><br><span class="muted small">Run tools, debug failures, then explain aloud.</span></span></div>
+      </article>
+      <article class="card span-4"><div class="label">Core workload</div><div class="metric">~12 h</div><div class="muted small">per week, adjustable to your schedule</div></article>
+      <article class="card span-4"><div class="label">Completed weeks</div><div class="metric" id="completedWeeks">0 / 16</div><div class="muted small" id="remainingWeeks">16 weeks remaining</div></article>
+      <article class="card span-4"><div class="label">Estimated effort</div><div class="metric" id="hoursDone">0h done</div><div class="muted small" id="hoursRemaining">hours remaining</div></article>
+      <article class="card span-12 callout"><b>Keep the scope honest.</b> For a fresher formal verification role, strong RTL, SVA, BMC/induction, counterexample debugging, and one convincing project matter more than shallow familiarity with every verification technology.</article>
+      <article class="card span-12"><div class="label">Progress portability</div><h3>Keep a backup or move progress to another browser.</h3><div class="toolbar"><button class="tool-button" id="exportProgress">Export Progress</button><label class="tool-button" for="importProgress">Import Progress</label><input class="hidden-input" id="importProgress" type="file" accept="application/json,.json"><span class="muted small" id="importStatus"></span></div></article>
+    </div>
+  </section>
+
+  <section id="roadmap" class="view">
+    <h2>16-week roadmap</h2>
+    <div id="phases"></div>
+  </section>
+
+  <section id="topics" class="view">
+    <h2>Topic library</h2>
+    <div class="topic-controls">
+      <input id="search" placeholder="Search topics, skills, resources, projects, or interview questions...">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="must">Must master</button>
+      <button class="filter" data-filter="important">Interview important</button>
+      <button class="filter" data-filter="later">Later</button>
+    </div>
+    <div class="topics" id="topicGrid"></div>
+    <div id="crossResults"></div>
+  </section>
+
+  <section id="projects" class="view">
+    <h2>Portfolio projects</h2>
+    <div class="project-grid" id="projectGrid"></div>
+    <div class="grid" style="margin-top:16px"><article class="card span-12">
+        <div class="label">A project is finished when</div>
+        <h2>Someone else can understand and reproduce your proof.</h2>
+        <p class="muted">Each repository should include the problem statement, block diagram, assumptions, properties, commands, results, discovered bugs, limitations, and a 2-minute explanation you can give in an interview.</p>
+        <button class="reset" id="reset">Reset all saved progress</button>
+      </article></div>
+  </section>
+
+  <section id="interview" class="view">
+    <h2>Interview Preparation</h2>
+    <p class="muted">Open each question, answer it aloud first, then compare your answer and explore the follow-up points.</p>
+    <div id="interviewQuestions"></div>
+  </section>
+</main>
+
+<script>
+const resources = {
+  harris:["Digital Design and Computer Architecture","https://www.elsevier.com/books/digital-design-and-computer-architecture/harris/978-0-12-820064-3"],
+  hdlbits:["HDLBits Practice Platform","https://hdlbits.01xz.net/wiki/Main_Page"],
+  nandland:["Nandland Verilog Tutorials","https://nandland.com/"],
+  sva:["Verification Academy: SystemVerilog Assertions","https://verificationacademy.com/topics/systemverilog-assertions/"],
+  sv:["SystemVerilog LRM Resources","https://systemverilog.dev/"],
+  sby:["SymbiYosys Documentation","https://symbiyosys.readthedocs.io/"],
+  zipcpu:["ZipCPU Formal Verification Articles","https://zipcpu.com/formal/formal.html"],
+  clifford:["Clifford Wolf: Yosys and Formal Presentations","https://www.youtube.com/results?search_query=Clifford+Wolf+formal+verification"],
+  riscv:["RISC-V ISA Specifications","https://riscv.org/technical/specifications/"],
+  axi:["AMBA AXI and ACE Protocol Specification","https://developer.arm.com/documentation/ihi0022/latest/"],
+  formal:["YosysHQ Formal Verification Resources","https://yosyshq.readthedocs.io/projects/sby/en/latest/"],
+  verilog:["ASIC World Verilog Tutorials","https://www.asic-world.com/verilog/"]
+};
+const w=(week,title,desc,outcome,difficulty,min,max,res)=>({week,title,desc,outcome,difficulty,min,max,res});
+const weeks = [
+  {name:"Foundations",desc:"Build the mental model that every later proof depends on.",weeks:[
+    w("Week 1","Boolean logic and combinational circuits","Learn gates, muxes, encoders, adders, and Boolean simplification.","Implement and test a 4-bit ALU.","Beginner",10,12,["harris","hdlbits"]),
+    w("Week 2","Sequential logic and timing","Master flip-flops, latches, reset, setup/hold, counters, and registers.","Draw timing diagrams and build a configurable counter.","Beginner",10,12,["harris","hdlbits","nandland"]),
+    w("Week 3","FSM design","Design Moore and Mealy machines; identify unreachable and deadlock states.","Build a sequence detector and traffic-light FSM.","Beginner",11,13,["harris","hdlbits"]),
+    w("Week 4","Synthesizable Verilog","Use blocking/nonblocking assignments, always blocks, case statements, and parameters correctly.","Lint and simulate three small RTL modules.","Intermediate",12,14,["hdlbits","nandland","verilog"])
+  ]},
+  {name:"RTL to Assertions",desc:"Turn English requirements into precise, executable properties.",weeks:[
+    w("Week 5","SystemVerilog essentials","Learn logic types, packed arrays, enums, interfaces, functions, and clean RTL style.","Refactor earlier RTL into SystemVerilog.","Intermediate",11,13,["sv","sva"]),
+    w("Week 6","SVA foundations","Use sequences, properties, implication, delays, repetition, disable iff, assert, assume, and cover.","Write 15 small assertions from English specs.","Intermediate",13,15,["sva","zipcpu"]),
+    w("Week 7","SVA patterns","Practice request/grant, stability, latency, one-hot, mutual exclusion, and ordering properties.","Create a reusable assertion pattern notebook.","Advanced",14,16,["sva","zipcpu"]),
+    w("Week 8","FIFO proof pack","Build and formally verify a synchronous FIFO.","Publish the starter project with proof results.","Advanced",15,18,["sby","zipcpu","clifford"])
+  ]},
+  {name:"Formal Reasoning",desc:"Learn what a proof means, why it fails, and how to debug it.",weeks:[
+    w("Week 9","Formal fundamentals","Understand state space, safety, liveness, reachability, vacuity, and over-constraint.","Explain formal versus simulation using examples.","Intermediate",12,14,["formal","clifford","zipcpu"]),
+    w("Week 10","BMC and induction","Learn bounded proofs, base/step cases, invariants, and why induction can fail.","Prove counters and FSM invariants.","Advanced",14,17,["sby","zipcpu","clifford"]),
+    w("Week 11","Counterexample debugging","Read traces, distinguish RTL bugs from property bugs, and minimize failures.","Keep a bug diary with five analyzed traces.","Advanced",13,16,["sby","zipcpu"]),
+    w("Week 12","SymbiYosys workflow","Write .sby files, use prove/cover modes, inspect traces, and structure harnesses.","Complete the UART project proof harness.","Advanced",15,18,["sby","formal","zipcpu"])
+  ]},
+  {name:"Interview and Portfolio",desc:"Convert skills into evidence and clear explanations.",weeks:[
+    w("Week 13","Computer architecture essentials","Review pipeline, stalls, hazards, memory hierarchy, and cache basics.","Explain pipeline invariants and sketch properties.","Intermediate",12,15,["harris","riscv"]),
+    w("Week 14","Protocols and CDC awareness","Learn ready/valid, APB/AXI basics, synchronizers, and async FIFO concepts.","Write handshake and CDC-related properties.","Advanced",14,17,["axi","sva","zipcpu"]),
+    w("Week 15","Capstone and documentation","Complete the RV32I decoder proof or deepen the UART project.","Publish a reproducible, well-explained repository.","Expert",16,20,["riscv","sby","zipcpu"]),
+    w("Week 16","Interview rehearsal","Practice RTL coding, SVA from English, formal theory, and counterexample analysis.","Run two timed mock interviews.","Advanced",12,15,["hdlbits","sva","formal"])
+  ]}
+];
+const topics = [
+  ["Digital logic","must","18h","Read and design combinational and sequential logic confidently.","ALU, counter, timing diagrams"],
+  ["FSM design","must","12h","Translate requirements into states, transitions, and invariants.","Sequence detector, unreachable-state assertion"],
+  ["Verilog RTL","must","24h","Write clean synthesizable modules without accidental latches or races.","Counters, arbiters, FIFO"],
+  ["SystemVerilog RTL","must","16h","Use modern types and constructs that make intent clear.","Enums, structs, interfaces"],
+  ["SystemVerilog Assertions","must","32h","Translate English requirements into precise temporal properties.","Request/grant, ordering, stability"],
+  ["Formal fundamentals","must","20h","Understand safety, liveness, reachability, vacuity, and constraints.","Reason about proof meaning"],
+  ["BMC and induction","must","18h","Know proof limits and strengthen invariants when induction fails.","Counter and FSM proofs"],
+  ["Counterexample analysis","must","18h","Debug failed properties systematically.","Trace analysis and bug diary"],
+  ["SymbiYosys flow","must","18h","Run reproducible open-source proofs and covers.","Harness, .sby, traces"],
+  ["FIFO verification","must","16h","Prove a classic stateful data structure end to end.","Ordering, flags, bounds"],
+  ["Computer architecture","important","22h","Reason about pipelines, hazards, memory, and caches.","Pipeline invariants"],
+  ["Ready/valid protocols","important","12h","Verify handshake stability, progress, and ordering.","SVA protocol checker"],
+  ["CDC awareness","important","10h","Understand metastability, synchronizers, and async FIFO risks.","CDC property concepts"],
+  ["Constrained random verification","important","10h","Know when simulation complements formal.","Compare approaches"],
+  ["Functional coverage","important","8h","Connect simulation coverage and formal cover properties.","Coverage plan"],
+  ["RISC-V RV32I","important","15h","Understand instruction fields and decoder behavior.","Decoder capstone"],
+  ["Cache architecture","important","14h","Understand hit/miss, valid/dirty bits, and replacement basics.","Cache invariants"],
+  ["UVM awareness","later","8h","Understand the vocabulary and architecture without going deep yet.","Explain components"],
+  ["Advanced abstraction","later","10h","Learn state-space reduction after core proof skills are solid.","Assume-guarantee overview"],
+  ["Switch-level Verilog","later","0h","Not useful for your current formal verification target.","Skip for now"]
+];
+const projects = [
+  {name:"FIFO Verification",level:"Starter",objective:"Implement and formally verify a synchronous FIFO.",skills:["RTL","SVA","BMC","Induction"],deliverables:["RTL and formal harness","Proof-results table","Cover traces","Bug diary and README"],assertions:["Never read when empty","Never write when full","Data exits in insertion order","Count and flags remain consistent"],talk:["How ordering was modeled","Why induction needed strengthening","A counterexample that revealed a bug"]},
+  {name:"UART Verification",level:"Core",objective:"Verify UART framing, baud timing, reset behavior, and data integrity.",skills:["FSMs","SVA","Formal constraints"],deliverables:["TX/RX RTL","Timing assumptions","Safety and liveness properties","Reproducible SymbiYosys runs"],assertions:["Start and stop bits are correct","TX data remains stable during a frame","Received data matches transmitted data"],talk:["Environment assumptions","Timing abstraction","Safety versus liveness"]},
+  {name:"AXI-Lite Slave Verification",level:"Core",objective:"Verify a small AXI-Lite register slave against handshake rules.",skills:["Ready/valid","Protocols","SVA"],deliverables:["Register slave","Protocol checker","Backpressure cover traces","Violation examples"],assertions:["Payload stays stable while stalled","Every accepted request receives a response","No duplicate response"],talk:["Independent AXI channels","Backpressure handling","Avoiding over-constraint"]},
+  {name:"Arbiter Verification",level:"Starter",objective:"Prove safety and fairness properties for a parameterized round-robin arbiter.",skills:["FSMs","One-hot logic","Liveness"],deliverables:["Parameterized RTL","Safety and fairness properties","Starvation cover scenarios"],assertions:["Grant is one-hot or zero","Grant implies request","Persistent request is eventually granted"],talk:["Fairness assumptions","Bounded versus unbounded liveness","Scaling with requester count"]},
+  {name:"Cache Controller Verification",level:"Advanced",objective:"Verify a direct-mapped cache controller and its memory interface.",skills:["Caches","Abstraction","Invariants"],deliverables:["Controller RTL","Abstract memory model","Hit/miss proofs","Dirty writeback scenarios"],assertions:["Hits return cached data","Dirty lines write back before replacement","Valid and tag state stay consistent"],talk:["State-space reduction","Memory abstraction","Key cache invariants"]},
+  {name:"RISC-V Decoder Verification",level:"Capstone",objective:"Prove an RV32I decoder matches a compact reference model.",skills:["RV32I","Combinational RTL","Equivalence"],deliverables:["Decoder and reference model","Instruction cover matrix","Illegal encoding tests","Design presentation"],assertions:["Decoded fields match instruction bits","Legal opcodes select the correct operation","Illegal encodings raise an error"],talk:["Reference-model design","Exhaustive input proof","What equivalence establishes"]}
+];
+const interview = [
+  ["Digital Logic",[
+    ["What is the difference between combinational and sequential logic?","Combinational outputs depend only on current inputs; sequential outputs also depend on stored state.","Discuss clocks, feedback, timing, and examples of each."],
+    ["What causes setup and hold violations?","Input data changes too close to the active clock edge for reliable capture.","Discuss metastability, timing paths, and why RTL simulation may not expose it."]
+  ]],
+  ["FSM",[
+    ["Compare Moore and Mealy state machines.","Moore outputs depend only on state; Mealy outputs also depend on current inputs.","Discuss latency, glitches, state count, and property-writing implications."],
+    ["How would you prove an FSM cannot enter an illegal state?","Assert the encoded state is always inside the legal state set, with reset and environment assumptions defined.","Discuss unreachable states, induction, and recovery behavior."]
+  ]],
+  ["Verilog",[
+    ["When should blocking and nonblocking assignments be used?","Use blocking for combinational procedural logic and nonblocking for clocked sequential logic.","Discuss simulation scheduling, races, and accidental dependencies."],
+    ["How are accidental latches inferred?","A combinational block fails to assign an output on every path.","Discuss defaults, complete case statements, and linting."]
+  ]],
+  ["SystemVerilog",[
+    ["Why prefer logic and always_ff/always_comb?","They express intent and allow tools to check procedural usage more strictly.","Discuss reg versus logic and single-driver expectations."],
+    ["What is the value of interfaces?","Interfaces group related signals and can define directional modports and reusable protocol behavior.","Discuss verification connectivity and assertions."]
+  ]],
+  ["SVA",[
+    ["What is the difference between |-> and |=>?","Overlapped implication starts the consequent in the same cycle; non-overlapped starts it on the next cycle.","Give request/grant timing examples and discuss vacuity."],
+    ["How do assert, assume, and cover differ?","Assert checks design obligations, assume constrains the environment, and cover searches for reachable behavior.","Discuss over-constraint and formal harness boundaries."]
+  ]],
+  ["Formal Verification",[
+    ["What does a bounded model checking pass prove?","It proves no counterexample exists up to the explored bound, not necessarily for all time.","Discuss diameter, induction, and proof completeness."],
+    ["Why can induction fail for a true property?","The inductive hypothesis may allow unreachable states that violate the next step.","Discuss strengthening invariants and reachable-state constraints."]
+  ]],
+  ["Counterexample Debugging",[
+    ["How do you debug a failing formal property?","Classify it as a design, property, or environment issue; find the first meaningful divergence and reduce the trace.","Discuss assumptions, reset, X behavior, and minimal reproductions."],
+    ["How do you detect an over-constrained proof?","Use cover properties, inspect assumptions, and confirm expected scenarios remain reachable.","Discuss vacuity and assumption review."]
+  ]]
+];
+
+// Progress storage preserves the original p#w#a# keys for backward compatibility.
+const state = JSON.parse(localStorage.getItem("fv-roadmap-progress") || "{}");
+const taskKey=(p,w,a)=>`p${p}w${w}a${a}`;
+function save(){localStorage.setItem("fv-roadmap-progress",JSON.stringify(state));updateProgress();renderNext()}
+function checkbox(key,label){
+  const wrap=document.createElement("label");wrap.className="action";
+  const input=document.createElement("input");input.type="checkbox";input.checked=!!state[key];
+  const text=document.createElement("span");text.textContent=label;if(input.checked)text.className="done";
+  input.onchange=()=>{state[key]=input.checked;text.className=input.checked?"done":"";save()};
+  wrap.append(input,text);return wrap;
+}
+function allTasks(){const out=[];weeks.forEach((p,pi)=>p.weeks.forEach((w,wi)=>["Learn and take notes: "+w.title,"Build: "+w.outcome,"Explain the key ideas aloud without notes"].forEach((x,ai)=>out.push([taskKey(pi,wi,ai),x,w,pi,wi]))));return out}
+const midpoint=w=>(w.min+w.max)/2;
+const totalHours=()=>weeks.flatMap(p=>p.weeks).reduce((sum,w)=>sum+midpoint(w),0);
+const resourceLinks=keys=>`<div class="resource-list">${keys.map(k=>`<a class="resource" href="${resources[k][1]}" target="_blank" rel="noopener noreferrer">${resources[k][0]}</a>`).join("")}</div>`;
+function updateProgress(){
+  const tasks=allTasks(),done=tasks.filter(t=>state[t[0]]).length,pct=Math.round(done/tasks.length*100);
+  const completed=weeks.flatMap((p,pi)=>p.weeks.map((w,wi)=>[w,pi,wi])).filter(x=>[0,1,2].every(a=>state[taskKey(x[1],x[2],a)]));
+  const hours=tasks.filter(t=>state[t[0]]).reduce((sum,t)=>sum+midpoint(t[2])/3,0), total=totalHours();
+  document.querySelector("#score").textContent=pct+"%";document.querySelector("#bar").style.width=pct+"%";document.querySelector("#scoreText").textContent=`${done} of ${tasks.length} weekly actions complete`;
+  document.querySelector("#completedWeeks").textContent=`${completed.length} / 16`;document.querySelector("#remainingWeeks").textContent=`${16-completed.length} weeks remaining`;
+  document.querySelector("#hoursDone").textContent=`${Math.round(hours)}h done`;document.querySelector("#hoursRemaining").textContent=`about ${Math.round(total-hours)} of ${Math.round(total)} hours remaining`;
+}
+function renderNext(){const next=allTasks().find(t=>!state[t[0]]) || allTasks()[allTasks().length-1];document.querySelector("#nextTitle").textContent=next[2].week+": "+next[2].title;document.querySelector("#nextDesc").textContent=next[2].desc;const box=document.querySelector("#nextActions");box.innerHTML="";allTasks().filter(t=>t[2]===next[2]).forEach(t=>box.append(checkbox(t[0],t[1])))}
+function renderPhases(){const root=document.querySelector("#phases");weeks.forEach((p,pi)=>{const phaseHours=p.weeks.reduce((s,w)=>s+midpoint(w),0);const el=document.createElement("article");el.className="card phase"+(pi===0?" open":"");el.innerHTML=`<button class="phase-head" aria-expanded="${pi===0}"><span class="phase-num">${pi+1}</span><span><span class="phase-title">${p.name}</span><span class="muted small">${p.desc}</span><span class="phase-total">Estimated phase effort: ${Math.round(phaseHours)} hours</span></span><b>+</b></button><div class="phase-content"></div>`;const head=el.querySelector(".phase-head");head.onclick=()=>{el.classList.toggle("open");head.setAttribute("aria-expanded",el.classList.contains("open"))};const content=el.querySelector(".phase-content");p.weeks.forEach((w,wi)=>{const row=document.createElement("div");row.className="week";row.innerHTML=`<div class="week-title">${w.week}<div class="pill ${w.difficulty.toLowerCase()}">${w.difficulty}</div><div class="hours">${w.min}-${w.max} hours</div></div><div><b>${w.title}</b><div class="muted small">${w.desc} Outcome: ${w.outcome}</div><div class="label" style="margin-top:12px">Recommended Resources</div>${resourceLinks(w.res)}</div><div></div>`;const cb=checkbox(taskKey(pi,wi,1),"Build done");cb.className="";row.lastElementChild.append(cb.querySelector("input"));content.append(row)});root.append(el)});const total=document.createElement("div");total.className="callout";total.innerHTML=`<b>Total estimated roadmap effort:</b> ${Math.round(totalHours())} hours, based on the midpoint of each weekly estimate.`;root.prepend(total)}
+function renderTopics(){const root=document.querySelector("#topicGrid");topics.forEach(t=>{const el=document.createElement("article");el.className="card topic";el.dataset.tier=t[1];el.dataset.search=t.join(" ").toLowerCase();el.innerHTML=`<div class="topic-top"><span class="pill ${t[1]}">${t[1]==="must"?"Must master":t[1]==="important"?"Interview important":"Later"}</span><span class="hours">${t[2]}</span></div><h3>${t[0]}</h3><p class="muted small">${t[3]}</p><div class="topic-details"><div class="label">Practice outcome</div><p class="small">${t[4]}</p></div>`;el.onclick=()=>el.classList.toggle("open");root.append(el)})}
+function renderProjects(){document.querySelector("#projectGrid").innerHTML=projects.map(p=>`<article class="card project"><span class="pill important">${p.level}</span><h2>${p.name}</h2><p class="muted">${p.objective}</p><div class="project-details"><h4>Required skills</h4><div class="resource-list">${p.skills.map(x=>`<span class="resource">${x}</span>`).join("")}</div><h4>Deliverables</h4><ul>${p.deliverables.map(x=>`<li>${x}</li>`).join("")}</ul><h4>Suggested assertions</h4><ul>${p.assertions.map(x=>`<li>${x}</li>`).join("")}</ul><h4>Interview talking points</h4><ul>${p.talk.map(x=>`<li>${x}</li>`).join("")}</ul></div></article>`).join("")}
+function renderInterview(){document.querySelector("#interviewQuestions").innerHTML=interview.map(c=>`<div class="search-section"><h3>${c[0]} Questions <span class="pill important">${c[1].length}</span></h3>${c[1].map(q=>`<article class="card question"><button aria-expanded="false"><span class="question-title">${q[0]}</span></button><div class="question-body"><div class="label">Expected answer</div><p class="muted">${q[1]}</p><div class="label">Follow-up discussion points</div><p class="muted">${q[2]}</p></div></article>`).join("")}</div>`).join("");document.querySelectorAll(".question button").forEach(b=>b.onclick=()=>{const card=b.closest(".question");card.classList.toggle("open");b.setAttribute("aria-expanded",card.classList.contains("open"))})}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelector("#"+b.dataset.view).classList.add("active")});
+// Global search keeps topic filters while surfacing resources, projects, and interview questions.
+let filter="all";function applyFilter(){const q=document.querySelector("#search").value.trim().toLowerCase();document.querySelectorAll(".topic").forEach(x=>x.classList.toggle("hidden",!(x.dataset.search.includes(q)&&(filter==="all"||x.dataset.tier===filter))));const root=document.querySelector("#crossResults");if(!q){root.innerHTML="";return}const res=Object.values(resources).filter(r=>r[0].toLowerCase().includes(q));const pro=projects.filter(p=>JSON.stringify(p).toLowerCase().includes(q));const qs=interview.flatMap(c=>c[1].map(x=>[c[0],...x])).filter(x=>x.join(" ").toLowerCase().includes(q));root.innerHTML=`<div class="search-section"><h3>Other matching content</h3>${!res.length&&!pro.length&&!qs.length?'<div class="empty">No additional matches.</div>':""}${res.map(r=>`<a class="resource search-result" href="${r[1]}" target="_blank" rel="noopener noreferrer">Resource: ${r[0]}</a>`).join(" ")}${pro.map(p=>`<div class="card search-result"><b>Project: ${p.name}</b><div class="muted small">${p.objective}</div></div>`).join("")}${qs.map(x=>`<div class="card search-result"><b>${x[0]} interview question:</b> ${x[1]}</div>`).join("")}</div>`}
+document.querySelector("#search").oninput=applyFilter;document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;applyFilter()});
+// Progress files include metadata but import accepts the original plain state object too.
+document.querySelector("#exportProgress").onclick=()=>{const payload={app:"Formal Verification Learning System",version:2,exportedAt:new Date().toISOString(),progress:state};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="formal-verification-progress.json";a.click();URL.revokeObjectURL(url)};
+document.querySelector("#importProgress").onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),incoming=parsed.progress||parsed;if(!incoming||typeof incoming!=="object"||Array.isArray(incoming))throw new Error();Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,incoming);save();document.querySelector("#importStatus").textContent="Progress imported. Reloading...";setTimeout(()=>location.reload(),500)}catch{document.querySelector("#importStatus").textContent="That file is not a valid progress export."}};reader.readAsText(file)};
+document.querySelector("#reset").onclick=()=>{if(confirm("Reset all roadmap progress?")){localStorage.removeItem("fv-roadmap-progress");location.reload()}};
+renderPhases();renderTopics();renderProjects();renderInterview();updateProgress();renderNext();
+</script>
+</body>
+</html>
