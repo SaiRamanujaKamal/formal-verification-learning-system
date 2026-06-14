@@ -8,11 +8,33 @@ portfolio projects in one responsive webpage.
 
 ## Screenshot
 
-The dashboard opens with the learner's next action, completed and remaining
-weeks, estimated effort, and progress backup controls.
+### Dashboard
 
-> Add a dashboard screenshot here after publishing the site. A clear desktop
-> screenshot is ideal for recruiters reviewing the repository.
+![Dashboard](docs/dashboard.png)
+
+The dashboard highlights the learner's next action, progress analytics,
+estimated study effort, and progress management tools.
+
+### Roadmap
+
+![Roadmap](docs/roadmap.png)
+
+The roadmap organizes learning into four phases with difficulty levels,
+time estimates, and curated resources.
+
+### Topic Library
+
+![Topic Library](docs/topic-library.png)
+
+The searchable topic library allows filtering by priority, skills,
+resources, and interview relevance.
+
+### Portfolio Projects
+
+![Portfolio Projects](docs/projects.png)
+
+Portfolio projects include objectives, required skills, suggested
+assertions, deliverables, and interview talking points.
 
 ## Project Overview
 
@@ -132,7 +154,11 @@ Download the repository and double-click `index.html`.
 |-- .gitignore
 `-- docs
     |-- AI_WORKFLOW.md
-    `-- PROJECT_DECISIONS.md
+    |-- PROJECT_DECISIONS.md
+    |-- dashboard.png
+    |-- roadmap.png
+    |-- topic-library.png
+    `-- projects.png
 ```
 
 ## Portfolio Value
